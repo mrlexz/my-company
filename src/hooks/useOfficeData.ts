@@ -12,8 +12,8 @@ import type {
 
 const officeData = rawOfficeData as unknown as OfficeData;
 
-/** Làm mới dữ liệu thật mỗi 5 phút trong khi Dashboard đang mở. */
-const REFRESH_MS = 5 * 60 * 1000;
+/** Làm mới dữ liệu thật mỗi 1 phút trong khi Dashboard đang mở. */
+const REFRESH_MS = 1 * 60 * 1000;
 
 /**
  * Tải dữ liệu công ty thật từ GET /api/status (đọc file
@@ -46,7 +46,7 @@ export function useOfficeData() {
   const companyStatus = useOfficeStore((s) => s.companyStatus);
   const companyStatusUpdatedAt = useOfficeStore((s) => s.companyStatusUpdatedAt);
 
-  // Gọi API ngay khi mở trang, rồi tự làm mới mỗi 5 phút khi còn mở.
+  // Gọi API ngay khi mở trang, rồi tự làm mới mỗi 1 phút khi còn mở.
   useEffect(() => {
     if (typeof window === "undefined") return;
     activeConsumers += 1;
